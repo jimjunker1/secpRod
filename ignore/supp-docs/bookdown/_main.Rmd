@@ -1,0 +1,757 @@
+---
+title: "Supplemental Materials for 'Secondary Production and Quantitative Food Webs'"
+author: "Benke, A. C., A. D. Huryn, J. R. Junker"
+output:
+  bookdown::html_book:
+    toc: true
+documentclass: book
+bibliography: C:\\Users\\jj0895\\Documents\\Projects\\packages\\secpRod\\vignettes\\secpRod-refs.bib
+biblio-style: apalike
+link-citations: true
+description: "supplemental materials for MiSE chapter."
+engine: knitr
+---
+
+<!--chapter:end:ignore/supp-docs/index.Rmd-->
+
+# Overview
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  tidy.opts = list(width.cutoff = 60),
+  tidy = FALSE
+)
+```
+
+```{r setup, echo=FALSE, include=TRUE, eval = TRUE}
+library(secpRod)
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggdist)
+library(knitr)
+library(ggplot2)
+library(kableExtra)
+library(gridExtra)
+# library(tidyverse)
+# load the example data set
+data("wbtData", package = 'secpRod')
+data('singleCohortSim', package = 'secpRod')
+
+```
+
+**secpRod** is an open source package for the analysis and calculation of secondary production for populations and communities in R. **secpRod** uses data from repeated sampling of population abundance and size structure in a tall data structure and a taxon information sheet as the base objects. In addition to estimating secondary production for communities with multiple methods, **secpRod** also provides a tools to perform data processing actions common in the workflow prior to calculation, such as length to mass conversions using length\~mass relationships and visualizing population density and size structure to aid the determination of cohort structure and assess best methods for secondary production estimation.
+
+Installation
+------------
+
+The most updated version of the `secpRod` package code and package vignettes can be found at:
+
+Package code: https://www.github.com/jimjunker1/secpRod/
+
+Package vignettes: https://jimjunker1.github.io/secpRod/
+
+You can use the following code to install the most up-to-date package version directly from Github. This will require the [`devtools`](https://cran.r-project.org/web/packages/devtools/index.html) package.
+
+```r
+# To install the latest version on Github:
+# install.packages('devtools')
+devtools::install_github("jimjunker1/secpRod")
+```
+Status: Active Development
+-----------
+
+The `secpRod` package is currently under development for deployment in conjunction with the 'Secondary Production and Quantitative Food Webs" chapter in the "Methods in Stream Ecology" 4th edition. This initial deployment will include tools to estimate secondary production and its uncertainty through bootstrapping approaches. Future work will include additional inferential frameworks (e.g., Bayesian inference) of these approaches.
+
+Usage
+--------
+
+The basic usage of the main function, `calc_production()`, is outlined in the ["A few simple examples" vignette](https://jimjunker1.github.io/secpRod/articles/simple-example.html). This article showcases the calculation of secondary production of a [single simulated population](https://jimjunker1.github.io/secpRod/articles/sampling-simulation.html). For a full walkthrough showcasing some of the additional tools for data processing, see the ["A full example" here](https://jimjunker1.github.io/secpRod/articles/full-example.html).
+
+Citation
+---------
+
+If you use this package we ask that you cite the corresponding chapter in "Methods in Stream Ecology" as:
+
+Benke, A. C., A. D. Huryn, J. R. Junker. (202X) "Secondary Production and Quantitative Food Webs". In *Methods in Stream Ecology*, pp. XX - XX. Elsevier, Amsterdam.
+
+```{r}
+#| echo: false
+#| class-output: "sourceCode bibtex"
+# Bibtex will go here once finalized
+```
+
+Contributing
+------------
+
+This is an actively developing package and we welcome any contributions.  
+
+Please note that the 'secpRod' project is released with a [Contributor Code of Conduct](.github/CODE_OF_CONDUCT.md). By contributing to this project, you agree to abide by its terms.
+
+If you would like to contribute please see the [contributing document](.github/CONTRIBUTING.md). 
+
+These are heavily borrowed and adapted from the [WEEcology lab](https://www.weecology.org/) [Portal project](https://portal.weecology.org/) adapted from the [Contributor Covenant](https://www.contributor-covenant.org/) and portalr package, respectively.
+
+Acknowledgments
+--------------
+
+The original code base was inspired by code written by Ben Koch and was further developed by Jim Junker with input from Wyatt Cross, Eric Scholl, Dan Nelson, Mick Demi, and others. 
+
+
+<!--chapter:end:ignore/supp-docs/01-supplemental-intro.Rmd-->
+
+# A few simple examples
+
+## Introduction
+
+The `secpRod` package provides a number of methods to calculate secondary production of populations, both those with clear cohort structure and those where cohort structure is not possible to discern. First, we walk through the available methods using simulated populations that mimic the data structure of real sampling regimes. The parameters to create these simulated populations is outlined in the companion article, ["Simulating the sampling of populations" vignette](https://jimjunker1.github.io/secpRod/articles/sampling-simulation.html). These simulated populations skip some of the steps of moving from initial sampling processes (e.g., length to mass conversions, sample subsetting, etc.) that are often part of the process. More complete examples that showcase helper functions within `secpRod` that deal with these processes can be found below in the ["A full example" vignette](https://jimjunker1.github.io/secpRod/articles/full-example.html). Here, we just showcase the secondary production methods available.
+
+The methods within the package use two main objects, `sampleInfo` the sample-level information (e.g., site, date , replicate), density and, length and/or mass. An additional dataframe, `taxaInfo` houses species-specific information such as length to mass conversions, and method specific information such as cohort production interval estimates (CPIs), production:biomass ratios (PBs), and growth equations. The columns contain information for the calculation of production. These include, but are not limited to:
+
+- taxonID: a character string that matches the name of taxonID from sampleInfo
+
+- massForm: a character string that is coercible to a formula for the conversion from length to mass (e.g., `mass~(a*lengthClass^b)`)
+
+- a: numeric variable for the coefficients used in massForm
+
+- b: numeric variable for the coefficients used in massForm
+
+- percAsh: numeric integer 0--100
+
+- method: character string for the method to use. Must be one of the following: 
+
+  - 'is': increment-summation method. This cohort-based method calculates interval and annual production, $P$, from field data as the sum of all interval production, $\sum_{i = 1}^{t} \overline{N} \Delta W$, plus initial biomass, $B_{iniital}$: 
+  
+  $$P = B_{initial} + \sum_{i = 1}^{t} \overline{N} \Delta W $$
+  
+  - 'rs': removal-summation method is similar to the increment-summation method but instead calculates the production *lost* during a sampling interval as the product of the decrease in density, $\Delta N$ and the mean individual mass, $\overline{W}$ plus the increase in biomass, $\Delta B$.
+
+  - 'sf': size-frequency method. This non-cohort approach assumes the mean size-frequency data from collected samples characterizes the mortality, growth and development of an average cohort. The densities within size classes are averaged across all sampling dates and the decrease in density across sizes classes is calculated similar to the *removal-summation* method. This method assumes a 1-year lifespan. If taxa have an average life span much shorter or longer than 1-year, a cohort production interval (CPI) correction must be applied. See @benke1979 or @benke2017 for a more complete explanation. The CPI must be provided in the `min.cpi` and `max.cpi` variables of the `taxaInfo` object.
+  
+  - 'igr': instantaneous growth method. This approach is most often applied as a noncohort approach, but can also be used for taxa with identifiable cohorts. It requires the determination of daily instantaneous growth rates, *g_d*, specified in `growthForm`. Growth rates can be determined through a number of approaches such as from growth chambers in the field or laboratory, mark-recapture of individuals, or statistical regression models. See  @huryn1986, @morin1994, @benke2017 and the citations therein for more examples of these approaches.
+  
+  - 'pb': production:biomass ratio method. This approach calculates production by multiplying annual biomass by a value of production:biomass ratio (P:B). The P:B must be supplied in the `pb` variable of the `taxaInfo` object. 
+
+- growthForm: an equation to calculate daily growth rates, *g_d*, for the instantaneous growth method. This takes the form of a character string that is coercible to a formula. This formula is parsed and will, if necessary, reference existing information (e.g., size information) if variables are included in the formula. The variables in the string must match exactly those in the data (e.g., if mass is used in the equation and massValue == 'mass', 'mass' must be in the dataframe). **Warning: this method is currently under development to include additional sources of environmental data (e.g. temperature). When complete, additional data passed to `envData` will also be referenced to predict growth rates.** Currently, the tests for this feature are still in development, it will not reject any nonsensical values (e.g, negative, NA, or Inf). If your equation predicts negative values you may get negative production estimates--at least until the `min.growth` feature is implemented. 
+
+- min.cpi: integer of the minimum estimated cohort production interval for adjusting annual production estimates using the size-frequency method
+
+- max.cpi: integer of the maximum estimated cohort production interval for adjusting annual production estimates using the size-frequency method
+
+- pb: numeric of the production to biomass (PB) ratio for the specific taxa. This can take three forms 1) a single value, 2) a vector of values the same length as `bootNum`, and 3) a string of a distribution to randomly sample, **not** including the `n =` (e.g., 'rnorm(mean = 5, sd = 0.5)', 'runif(min = 3, max = 8)'). The function will automatically sample the `bootNum` values. ***Warning: Currently, you must explicitly name the parameters in the distribution call string (e.g., mean, sd, min, max). Possible unwanted and unknown things will happen otherwise. The tests for this feature are still under development, it will not reject any nonsensical values (e.g, negative, NA, or Inf). If your distribution samples negative values you will get negative production estimates***. At least until the `min.growth` feature is implemented.
+
+- min.growth: a minimal growth rate value of *g_d* to assign when density is >0 and growth estimates for a taxon are <0. *This is currently not implemented, but is kept for future use.*
+
+- wrap: logical (or coercible) indicating whether the production estimate should wrap the first and last dates to create a full annual cycle. If TRUE, this will create an additional sampling interval using the mean densities and masses of the first and last sampling events to create a full annual data set. The default is FALSE.
+
+- envData: additional information or data to pass to the function. This is mainly used to pass environmental data to inform growth rate information by included information such as temperature, food availability, etc.
+
+- notes: notes for researcher use. This column will be maintained in output summaries.
+
+```{r simulation-taxa-info, eval = TRUE, echo = TRUE}
+taxaInfo <- tibble::tibble(
+  taxonID = c("sppX"),
+  massForm = c("mass~(a*lengthClass^b)*percAsh"),
+  # a is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  a = c(NA),
+  # b is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  b = c(NA),
+  # percAsh is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  percAsh = c(NA),
+  # method can accept one or more values. This allow comparisons among different methods.
+  method = 'is',#list(c("is","pb","sf")),
+  growthForm = c("g_d ~ exp(log(0.01) - 0.25*log(mass) + 0.01*log(tempC))"),
+  min.cpi = c(335),
+  max.cpi = c(365),
+  pb = c("runif(min = 3, max = 8)"),
+  min.growth = c(0.001),
+  wrap = FALSE,
+  notes = c("This is here for your use. No information will be used, but this column will be maintained in some summaries. See *** for more information.")
+)
+```
+
+## A multi-method comparison with simulated data
+
+First, we load and visualize the simulated cohort data set, which contains a single species and follows the progression of density and the distribution of individual masses through it life cycle.
+
+The data set is available within the `secpRod` package with:
+
+```{r load-sim, eval = TRUE, echo = TRUE}
+data('singleCohortSim', package = 'secpRod')
+```
+
+The `sampleInfo` for this species includes:
+
+```{r view-sim-data, echo = FALSE}
+
+head(singleCohortSim, 10)
+
+```
+
+this object can be a data.frame (or coercible) or a tibble (if list-cols are used) which contains the following columns:
+
+- taxonID: (required) a character string that matches the name of taxonID from taxaInfo
+
+- dateID: a column representing the date identifier. This can be a julian date (as in this case) or a recognized date object (e.g., Date class, POSIXct, etc.)
+
+- repID: a column representing the replicate identifier for the length and mass data
+
+- density: (or column name specified in `abunValue`) organism density of each length or mass class in the replicate
+
+- mass: (or column name specified in `massValue`) individual mass. This is the mass class with a corresponding density. The density of each mass class sums to the total sample density.
+
+These columns names above are the default column names. The exact names of some columns (and additional optional columns such as length information) can be modified within the `calc_production()` function. See ["A full example"](https://jimjunker1.github.io/secpRod/articles/full-example.html) for more information on customizing this main function further.
+
+We can summarize and visualize this data set further.
+
+<details>
+
+```{r viz-cohort-sim, eval = TRUE, echo = TRUE}
+
+summary_stats <- singleCohortSim %>%
+  dplyr::mutate(density = sum(density, na.rm = TRUE), .by = c('taxonID','dateID','repID')) %>% 
+  dplyr::summarise(
+    massMean = mean(mass, na.rm = TRUE),
+    massSD= sd(mass, na.rm = TRUE),
+    larvalDensityMean = mean(density, na.rm = TRUE), .by = 'dateID'
+  )
+
+sim_plot = 
+ggplot(summary_stats, aes(x = dateID)) +
+  stat_halfeye(data = singleCohortSim %>% 
+                 dplyr::summarise(density = sum(density, na.rm = TRUE), .by = c('taxonID','dateID','repID')), aes(x = dateID, y = density),
+               color = 'green')+
+  stat_halfeye(data = singleCohortSim, aes(x = dateID, y = mass*100),
+               color = 'red')+
+  geom_path(aes(y = larvalDensityMean), color = 'green') +
+  geom_path(aes(y = massMean * 100), color = 'red') +
+  scale_y_continuous(
+    name = "Larval Density",
+    sec.axis = sec_axis(~./100, name = "Mean Mass (mg)"),
+    
+  ) +
+  scale_x_continuous(limits = c(0,365))+
+  theme_minimal() +
+  labs(title = "Larval Density and Mean Mass over Time", x = "Day")+
+  theme(axis.title.y.right = element_text(color = 'red'))
+
+```
+
+</details>
+
+```{r view-sim, echo=FALSE}
+# warnings are suppressed for bandwidth functions when very low densities
+suppressWarnings(print(sim_plot))
+
+```
+
+We use this data set to calculate secondary production with different methods. First, we start with cohort-based methods. The main function of `secpRod` is `calc_production()` which is the workhorse function that will estimate population and/or community production. 
+
+To apply it to our single species example, we input the sample information and taxa information along with how many bootstraps we would like, as:
+
+```{r calc_prod call,include=TRUE, echo=TRUE, warning=FALSE, message=FALSE, eval = FALSE}
+
+calc_production(
+  taxaSampleListMass = singleCohortSim,
+  taxaInfo = taxaInfo,
+  bootNum = 10,
+  taxaSummary = TRUE,
+  massValue = 'mass',
+  abunValue = 'density'
+)
+
+```
+
+This will output an object with bootstrapped estimates as well as a summary of the samples. It has a simple structure:
+
+1) P.boots--vectors of bootstrapped estimates of annual production, annual mean biomass, and annual mean abundance. 
+
+2) taxaSummary--is a summary of the sampled data, including estimated production, sampling event summaries of density, biomass, and production (if applicable). This can be turned off by setting `taxaSummary` to `FALSE`. 
+
+Below, we walk through each of the available methods using this simulated population. For further details on these methods and their calculations, see @benke2017.
+
+### Increment-summation
+
+```{r single species IS production,include=TRUE, echo=TRUE, warning=FALSE, message=FALSE}
+
+set.seed(1312)
+calc_production(
+  taxaSampleListMass = singleCohortSim,
+  taxaInfo = taxaInfo,
+  bootNum = 1e1,
+  taxaSummary = TRUE,
+  massValue = 'mass',
+  abunValue = 'density'
+)
+
+```
+
+### Size-frequency
+
+```{r single species SF production,include=TRUE, echo=TRUE, warning=FALSE, message=FALSE}
+taxaInfo <- tibble::tibble(
+  taxonID = c("sppX"),
+  massForm = c("mass~(a*lengthClass^b)*percAsh"),
+  # a is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  a = c(NA),
+  # b is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  b = c(NA),
+  # percAsh is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  percAsh = c(NA),
+  # method can accept one or more values. This allow comparisons among different methods.
+  method = 'sf',#list(c("is","pb","sf")),
+  growthForm = c("g_d ~ exp(log(0.01) - 0.25*log(mass) + 0.01*log(tempC))"),
+  min.cpi = c(290),
+  max.cpi = c(310),
+  pb = c("runif(min = 3, max = 8)"),
+  min.growth = c(0.001),
+  wrap = FALSE,
+  notes = c("This is here for your use. No information will be used, but this column will be maintained in some summaries. See *** for more information.")
+)
+
+set.seed(1312)
+calc_production(
+  taxaSampleListMass = singleCohortSim,
+  taxaInfo = taxaInfo,
+  bootNum = 2,
+  taxaSummary = TRUE,
+  massValue = 'mass',
+  abunValue = 'density'
+)
+
+```
+
+### Production:Biomass ratio 
+
+```{r single species PB production,include=TRUE, echo=TRUE, warning=FALSE, message=FALSE}
+taxaInfo <- tibble::tibble(
+  taxonID = c("sppX"),
+  massForm = c("mass~(a*lengthClass^b)*percAsh"),
+  # a is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  a = c(NA),
+  # b is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  b = c(NA),
+  # percAsh is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  percAsh = c(NA),
+  # method can accept one or more values. This allow comparisons among different methods.
+  method = 'pb',#list(c("is","pb","sf")),
+  growthForm = c("g_d ~ exp(log(0.01) - 0.25*log(mass) + 0.01*log(tempC))"),
+  min.cpi = c(335),
+  max.cpi = c(365),
+  pb = c("runif(min = 3, max = 8)"),
+  min.growth = c(0.001),
+  wrap = FALSE,
+  notes = c("This is here for your use. No information will be used, but this column will be maintained in some summaries. See *** for more information.")
+)
+
+set.seed(1312)
+calc_production(
+  taxaSampleListMass = singleCohortSim,
+  taxaInfo = taxaInfo,
+  bootNum = 1e1,
+  taxaSummary = TRUE,
+  massValue = 'mass',
+  abunValue = 'density'
+)
+
+```
+
+### Instantaneous growth rate (IGR)
+
+The instantaneous growth rate method allows for additional data to be passed to the production function. This additional data can inform growth rates. See the "introduction" section above for more details on the structure of this variable. In this example, we showcase the use of a growth equation that gives reasonable mass-dependence of growth rates and an additional variable `tempC` which is meant to represent environmental temperature. We fix temperature in this example just to showcase functionality when a growth equation uses a variable found in the main sample data object `taxaSampleListMass` and in the additional environmental data provided in `envData`.
+
+```{r single species IGR production,include=TRUE, echo=TRUE, warning=FALSE, message=FALSE}
+taxaInfo <- tibble::tibble(
+  taxonID = c("sppX"),
+  massForm = c("mass~(a*lengthClass^b)*percAsh"),
+  # a is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  a = c(NA),
+  # b is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  b = c(NA),
+  # percAsh is NA for this example because we simulated mass growth and don't need to convert from length to mass
+  percAsh = c(NA),
+  # method can accept one or more values. This allow comparisons among different methods.
+  method = "igr",#list(c("is","pb","sf","igr")),
+  growthForm = c("g_d ~ exp(log(0.01) - 0.25*log(mass) + 0.07*log(tempC))"),
+  min.cpi = c(335),
+  max.cpi = c(365),
+  pb = c("runif(min = 3, max = 8)"),
+  min.growth = c(0.001),
+  wrap = TRUE,
+  notes = c("This is here for your use. No information will be used, but this column will be maintained in some summaries. See *** for more information.")
+)
+
+envData <- data.frame(
+  dateID = unique(singleCohortSim$dateID),
+  tempC = rep(20, length(unique(singleCohortSim$dateID)))
+)
+
+set.seed(1312)
+calc_production(
+  taxaSampleListMass = singleCohortSim,
+  taxaInfo = taxaInfo,
+  bootNum = 1e1,
+  taxaSummary = TRUE,
+  massValue = 'mass',
+  abunValue = 'density',
+  envData = envData
+)
+
+```
+
+## References
+
+<!--chapter:end:ignore/supp-docs/02-simple-example.Rmd-->
+
+# A full example
+
+Currently, the analysis is fully implemented for multiple methods including: increment-summation, size-frequency, production:biomass ratio, and instantaneous growth rate. This walk through will outline a full example to calculate secondary production using the full workflow from sample data of length classes to the estimation of secondary production for whole communities. Load the package with `library(secpRod)`.
+
+The package comes with a number of data sets of macroinvertebrate species and community data:
+
+1) simulated data set of a single univoltine species accessed with `data("singleCohortSim")`
+
+2) a full community data set from @junker2014 that can be accessed with `data("wbtData")`
+
+The simulated data set is a single data frame of artificially sampled size-frequency data through time. This is used in the ["A few simple examples" vignette](https://jimjunker1.github.io/secpRod/articles/simple-example.html). Here we walk through the full community data set to showcase the full workflow of `secpRod`.
+
+First, load the data set with:
+
+```{r load-wbt-data, echo=TRUE, eval=TRUE}
+
+data("wbtData", package="secpRod")
+```
+
+## Single-species walkthrough
+
+A quick walkthrough of the calculation of secondary production for a single species.
+
+```{r single species data prep, echo =TRUE, include=TRUE}
+## isolate a single species data frame from sampleInfo object
+
+chironomid <- wbtData[["sampleInfo"]][["Chironomidae"]]
+
+## let's take a look at the data set
+head(chironomid, 10)
+
+```
+
+The data contain all the replicates of density and body length distributions in long format. This format differs from the simulated data in ["A few simple examples" vignette](https://jimjunker1.github.io/secpRod/articles/simple-example.html), in three specific ways to showcase the flexibility of data inputs: 1) the date information, `dateID` is input as a POSIX object, 2) the length and density information, `lengthClass` and `n_m2` are non-default column names, and 3) there is no individual mass values associated with the size classes. Let's walk through a single taxonomic group. First, let's modify the `taxaInfo` associated with this group. 
+
+```{r chiro LM form, echo=TRUE}
+
+taxaInfo = wbtData[['taxaInfo']]
+
+chiroInfo = subset(taxaInfo, taxonID == "Chironomidae")
+
+# remove an old column
+chiroInfo$g.a <- NULL
+
+# let's set the mass formula to a different format
+chiroInfo$massForm <- "mass~(a*lengthClass^b)*percAsh"
+
+# finally, let's set the growth formula to the Huryn 1990
+chiroInfo$growthForm <- "g_d~0.051 - 0.068*log(lengthClass) + 0.006*tempC"
+
+chiroInfo$wrap <- TRUE
+
+```
+
+The first step is to convert length to mass for estimating biomass patterns. Here we use the `convert_length_to_mass()` function, which adds a column of the individual masses based on the length-to-mass formula and coefficients in taxaInfo.
+
+We can take a look at what this looks like:
+
+```{r chiro-view}
+
+chiroInfo
+
+```
+
+Information on its use can be viewed with `?convert_length_to_mass`
+
+```{r length to mass, include=TRUE, echo=TRUE}
+
+chiroMass = convert_length_to_mass(taxaSampleList = chironomid,
+                                         taxaInfo = chiroInfo,
+                                         lengthValue = 'lengthClass',
+                                         massValue = 'mass')
+
+head(chiroMass)
+
+```
+
+From here you can view the size frequency histograms using the `plot_cohorts()` function. Check out the function options with `?plot_cohorts`.
+
+```{r plot cohort lengths, include=TRUE, echo=TRUE, warning=FALSE, message=FALSE}
+plot_cohorts(taxaSampleListMass = chiroMass,
+             param = 'length',
+             lengthValue = 'lengthClass',
+             abunValue = 'n_m2')
+
+```
+
+These figures can be helpful for identifying cohort structures and getting ballpark cohort production intervals (CPI) for species when estimating production using the size-frequency method. In this case, we see there is not much for distinguishable cohort structure, such as clear drops in density and concurrent increases in mass over time. Rather, there is a fairly consistent length structure and variable density over time. 
+
+We can also plot this taxa using mass as the size variable:
+
+```{r plot cohort masses, include=TRUE, echo=TRUE, warning=FALSE, message=FALSE}
+plot_cohorts(taxaSampleListMass = chiroMass,
+             param = 'mass',
+             massValue = 'mass',
+             abunValue = 'n_m2')
+
+```
+
+This shows a similar lack of structure. This is not surprising given the life history of this taxa. This suggest we should use a non-cohort method for estimating production in this case. Let's use the instantaneous growth rate method, using the growth equation from @huryn1990.
+
+```{r set-IGR-method, eval=TRUE, echo=TRUE}
+# setting the method to 'igr'
+
+chiroInfo$method <- 'igr'
+
+```
+
+The function `calc_production()` is the workhorse function that will estimate population or community production.
+
+To apply it to our single species example, we input the sample information and taxa information along with how many bootstraps we would like. Further, because we are using the instantaneous growth method, we also provide some environmental data to inform the growth rates, in this case mean monthly temperature, `tempC`.
+
+```{r single-species-production,include=TRUE, echo=TRUE, warning=FALSE, message=FALSE, eval = TRUE}
+
+envData <- data.frame(
+  dateID = as.Date(unique(unlist(chiroMass$dateID))),
+  tempC = c(13.69,9.45,4.03,0.78,0.14,0.21,1.28,4,7.33,10.51)
+  )
+
+set.seed(1312)
+calc_production(
+  taxaSampleListMass = chiroMass,
+  taxaInfo = chiroInfo,
+  bootNum = 10,
+  wrap = TRUE,
+  taxaSummary = TRUE,
+  lengthValue = 'lengthClass',
+  massValue = 'mass',
+  abunValue = 'n_m2',
+  dateCol = 'dateID',
+  repCol = 'repID',
+  envData = envData
+)
+
+```
+
+## References
+
+<!--chapter:end:ignore/supp-docs/03-full-example.Rmd-->
+
+# Simulating the sampling of populations
+
+## Purpose
+
+This document outlines the process for simulating the sampling of populations for developing and testing models of secondary production. These processes were used to simulate data for the examples used in the model tutorials.
+
+## Simulation process
+
+The data generation process for each data set is based on a simulated grid based on a number of parameters that control the sampling area, distribution of individuals, growth and mortality parameters of the populations, etc. (Table 1).
+
+
+```{r parameter-table, echo = FALSE}
+pars = c('grid_size','mu_N_init','sigma_N_init','initial_mass','mu_ln','sigma_ln','mu_z','sigma_z','cpi_start','cpi_end','days','sample_interval','sample_start','sample_end','S')
+pars_desc = c("The grid dimension of the 'x' and 'y' direction. Total grid cells is $n^2$",
+             "The mean initial density of the grid cells. Values are randomly drawn from a $N(mu_{Ninit}, sigma_{Ninit})$",
+             "The standard deviation of initial density of grid cells. Values are randomly drawn from $N(mu_{Ninit}, sigma_{Ninit})$",
+             "The initial mass of all individuals.",
+             "The mean asymptotic mass of von Bertalanffy growth. Values for each individual are randomly draws from $Lognormal(mu_{ln}, sigma_{ln})$.",
+             "The standard deviation of asymptotic mass of von Bertalanffy growth. Values for each individual are randomly draws from $Lognormal(mu_{ln}, sigma_{ln})$.",
+             "The mean mortality rate for a negative exponential model. Values for each cell are randomly drawn from $N(mu_{z}, sigma_{z})$.",
+             "The standard devation in mortality rate for a negative exponential model. Values for each cell are randomly drawn from $N(mu_{z}, sigma_{z})$.",
+             "The lower end of the cohort production interval. This is used to modify the growth coefficient, $k$, in von Bertalanffy growth. Values for each individual are drawn $Uniform(cpi_{start}, cpi_{end})$.",
+             "The upper end of the cohort production interval.This is used to modify the growth coefficient, $k$, in von Bertalanffy growth. Values for each individual are drawn $Uniform(cpi_{start}, cpi_{end})$.",
+             "The number of days to simulate.",
+             "The interval in days between sampling events.",
+             "The start date (1:days) for the first sampling event.",
+             "The end date (sample_start:days) for the last sampling event.",
+             "The number of sample replicates to take at each sampling event. Samples are chosen without replacement within a sampling event.")
+
+data.frame(pars, pars_desc) %>% 
+  knitr::kable(., 'pipe', align = 'l', col.name = c('Parameters', 'Description')) %>% 
+  kableExtra::kable_classic(full_width = TRUE)
+  
+```
+
+## Single cohort
+
+We first simulate a single cohort from the following parameters. The individuals all have the same initial mass. Each individual grows based on a von Bertalanffy growth model with a randomly drawn asymptotic mass, $M_{inf}$, and the growth coefficient, $k$, is calculated by a randomly drawn lifespan (CPI) determined by user-defined inputs. Once an individual reaches $M_{inf}$ it transitions to an 'adult' and is no longer counted in samples. Mortality is governed in each grid cell by a randomly draw death rate, $z$, from a negative exponential model.
+
+```{r parameter-set, echo = TRUE, eval = FALSE}
+# Parameters
+grid_size <- 20
+mu_N_init <- 500
+sigma_N_init <- 100
+initial_mass <- 0.0006
+mu_ln <- log(5^2 / sqrt(0.5^2 + 5^2)) # mean of ~5 mg in Normal(mu, sigma)
+sigma_ln <- sqrt(log(1 + (0.5^2 / 5^2))) #sd of ~0.5mg Normal(mu, sigma)
+mu_z <- 0.04
+sigma_z <- 0.01
+cpi_start <- 290
+cpi_end <- 310
+days <- 506
+sample_interval <- 30
+sample_start <- 1    
+sample_end <- 365    
+S <- 10  
+
+```
+
+Click below to see the code to simulate a single cohort.
+
+<details>
+
+```{r simulation-guts, echo = TRUE, eval = FALSE}
+## not run
+# Function to initialize a cohort
+init_cohort <- function(i, j, start_day) {
+  N_init <- max(1, round(rnorm(1, mu_N_init, sigma_N_init)))
+  M_inf <- rlnorm(N_init, meanlog = mu_ln, sdlog = sigma_ln)
+  k <- log(M_inf / initial_mass) / runif(N_init, cpi_start, cpi_end)
+  z <- rnorm(1, mu_z, sigma_z)
+  tibble(
+    x = i,
+    y = j,
+    id = 1:N_init,
+    mass = initial_mass,
+    M_inf = M_inf,
+    k = k,
+    alive = TRUE,
+    adult = FALSE,
+    z = z,
+    cohort_start = start_day
+  )
+}
+
+# Initialize first cohort on day 1
+grid_population <- map2_dfr(rep(1:grid_size, each = grid_size), rep(1:grid_size, times = grid_size), ~init_cohort(.x, .y, 1))
+
+# Daily update function for larval individuals only
+update_day <- function(pop, current_day) {
+  pop %>%
+    dplyr::filter(alive & !adult) %>%
+    dplyr::mutate(
+      time_since_start = current_day - cohort_start,
+      alive = runif(n()) > z,
+      mass = M_inf * (1 - exp(-k * time_since_start)),
+      adult = mass >= M_inf
+    ) %>%
+    dplyr::filter(alive & !adult)  # remove those who died or became adult
+}
+
+# Run simulation with second cohort added at day 366
+simulation <- vector("list", length = days)
+simulation[[1]] <- grid_population
+
+set.seed(1312)
+for (d in 2:days) {
+  updated_pop <- update_day(simulation[[d - 1]], d - 1)
+
+  if (d == 366) {
+    new_cohort <- map2_dfr(rep(1:grid_size, each = grid_size), rep(1:grid_size, times = grid_size), ~init_cohort(.x, .y, 366))
+    updated_pop <- bind_rows(updated_pop, new_cohort)
+  }
+  simulation[[d]] <- updated_pop
+}
+
+# Combine for sampling
+all_days <- bind_rows(simulation, .id = "day") %>%
+  dplyr::mutate(day = as.integer(day))
+
+# Sampling protocol (larvae only)
+sampling_results <- list()
+sampled_cells <- list()
+
+for (t in seq(sample_start, sample_end, by = sample_interval)) {
+  all_cells <- expand.grid(x = 1:grid_size, y = 1:grid_size)
+  if (length(sampled_cells) > 0) {
+    prev_sampled <- bind_rows(sampled_cells)
+    available_cells <- anti_join(all_cells, prev_sampled, by = c("x", "y"))
+  } else {
+    available_cells <- all_cells
+  }
+  sampled <- available_cells %>% sample_n(min(S, nrow(available_cells)))
+  sampled_cells[[length(sampled_cells) + 1]] <- sampled
+
+  sampled_data <- all_days %>%
+    dplyr::filter(day == t) %>%
+    semi_join(sampled, by = c("x", "y")) %>%
+    group_by(x, y) %>%
+    summarise(
+      larval_density = n(),
+      mass_distribution = list(mass),
+      .groups = "drop"
+    ) %>%
+    dplyr::mutate(day = t)
+
+  sampling_results[[length(sampling_results) + 1]] <- sampled_data
+}
+
+# Final output
+## clean to consistent naming
+daily_sampling <- bind_rows(sampling_results) %>%
+  dplyr::mutate(taxonID = 'sppX', repID = 1:n(), .by = c('day')) %>%
+  rename(density = larvalDensity, mass = massDistribution, dateID = day)
+
+zeroFills = expand.grid(taxonID = 'sppX',
+                        dateID = unique(daily_sampling$dateID),
+                        repID = 1:10,
+                        density = 0, mass = NA)
+
+daily_sampling = daily_sampling %>%
+  select(-x,-y) %>%
+  full_join(.,zeroFills, by = c('taxonID','dateID','repID')) %>%
+  mutate(density = ifelse(is.na(density.x), density.y, density.x),
+         mass = ifelse(is.na(mass.x), mass.y, mass.x)) %>%
+  select(taxonID, dateID, repID, density, mass)
+
+```
+
+</details>
+
+### Load, summarise, and visualize the simulated sampling data
+
+```{r load-single-sim-data}
+data("singleCohortSim", package = 'secpRod')
+
+summaryStats <- singleCohortSim %>%
+  dplyr::mutate(density = sum(density, na.rm = TRUE), .by = c('taxonID','dateID','repID')) %>% 
+  dplyr::summarise(
+    massMean = mean(mass, na.rm = TRUE),
+    massSD= sd(mass, na.rm = TRUE),
+    larvalDensityMean = mean(density, na.rm = TRUE), .by = 'dateID'
+  )
+
+ggplot(summaryStats, aes(x = dateID)) +
+  stat_halfeye(data = singleCohortSim %>% 
+                 dplyr::summarise(density = sum(density, na.rm = TRUE), .by = c('taxonID','dateID','repID')), aes(x = dateID, y = density),
+               color = 'green')+
+  stat_halfeye(data = singleCohortSim, aes(x = dateID, y = mass*100),
+               color = 'red')+
+  geom_path(aes(y = larvalDensityMean), color = 'green') +
+  geom_path(aes(y = massMean * 100), color = 'red') +
+  scale_y_continuous(
+    name = "Larval Density",
+    sec.axis = sec_axis(~./100, name = "Mean Mass (mg)"),
+    
+  ) +
+  scale_x_continuous(limits = c(0,365))+
+  theme_minimal() +
+  labs(title = "Larval Density and Mean Mass over Time", x = "Day")+
+  theme(axis.title.y.right = element_text(color = 'red'))
+
+```
+
+## References
+
+<!--chapter:end:ignore/supp-docs/04-sampling-simulation.Rmd-->
+

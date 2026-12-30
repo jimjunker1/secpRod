@@ -1,0 +1,87 @@
+# Overview
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  message = FALSE,
+  warning = FALSE,
+  tidy.opts = list(width.cutoff = 60),
+  tidy = FALSE
+)
+```
+
+```{r setup, echo=FALSE, include=TRUE, eval = TRUE}
+library(secpRod)
+library(dplyr)
+library(tidyr)
+library(purrr)
+library(ggdist)
+library(knitr)
+library(ggplot2)
+library(kableExtra)
+library(gridExtra)
+# library(tidyverse)
+# load the example data set
+data("wbtData", package = 'secpRod')
+data('singleCohortSim', package = 'secpRod')
+
+```
+
+**secpRod** is an open source package for the analysis and calculation of secondary production for populations and communities in R. **secpRod** uses data from repeated sampling of population abundance and size structure in a tall data structure and a taxon information sheet as the base objects. In addition to estimating secondary production for communities with multiple methods, **secpRod** also provides a tools to perform data processing actions common in the workflow prior to calculation, such as length to mass conversions using length\~mass relationships and visualizing population density and size structure to aid the determination of cohort structure and assess best methods for secondary production estimation.
+
+Installation {#installation}
+------------
+
+The most updated version of the `secpRod` package code and package vignettes can be found at:
+
+Package code: https://www.github.com/jimjunker1/secpRod/
+
+Package vignettes: https://jimjunker1.github.io/secpRod/
+
+You can use the following code to install the most up-to-date package version directly from Github. This will require the [`devtools`](https://cran.r-project.org/web/packages/devtools/index.html) package.
+
+```r
+# To install the latest version on Github:
+# install.packages('devtools')
+devtools::install_github("jimjunker1/secpRod")
+```
+Status: Active Development {#status}
+-----------
+
+The `secpRod` package is currently under development for deployment in conjunction with the 'Secondary Production and Quantitative Food Webs" chapter in the "Methods in Stream Ecology" 4th edition. This initial deployment will include tools to estimate secondary production and its uncertainty through bootstrapping approaches. Future work will include additional inferential frameworks (e.g., Bayesian inference) of these approaches.
+
+Usage {#usage}
+--------
+
+The basic usage of the main function, `calc_production()`, is outlined in the ["A few simple examples" vignette](https://jimjunker1.github.io/secpRod/articles/simple-example.html). This article showcases the calculation of secondary production of a [single simulated population](https://jimjunker1.github.io/secpRod/articles/sampling-simulation.html). For a full walkthrough showcasing some of the additional tools for data processing, see the ["A full example" here](https://jimjunker1.github.io/secpRod/articles/full-example.html).
+
+Citation {#citation}
+---------
+
+If you use this package we ask that you cite the corresponding chapter in "Methods in Stream Ecology" as:
+
+Benke, A. C., A. D. Huryn, J. R. Junker. (202X) "Secondary Production and Quantitative Food Webs". In *Methods in Stream Ecology*, pp. XX - XX. Elsevier, Amsterdam.
+
+```{r}
+#| echo: false
+#| class-output: "sourceCode bibtex"
+# Bibtex will go here once finalized
+```
+
+Contributing {#contributing}
+------------
+
+This is an actively developing package and we welcome any contributions.  
+
+Please note that the 'secpRod' project is released with a [Contributor Code of Conduct](.github/CODE_OF_CONDUCT.md). By contributing to this project, you agree to abide by its terms.
+
+If you would like to contribute please see the [contributing document](.github/CONTRIBUTING.md). 
+
+These are heavily borrowed and adapted from the [WEEcology lab](https://www.weecology.org/) [Portal project](https://portal.weecology.org/) adapted from the [Contributor Covenant](https://www.contributor-covenant.org/) and portalr package, respectively.
+
+Acknowledgments {#acknowledgments}
+--------------
+
+The original code base was inspired by code written by Ben Koch and was further developed by Jim Junker with input from Wyatt Cross, Eric Scholl, Dan Nelson, Mick Demi, and others. 
+

@@ -20,46 +20,56 @@ export(reconstruct_split_cohort)
 export(sf_prod.sample)
 export(wrap_dates)
 import(ggplot2)
-importFrom(dplyr,arrange)
-importFrom(dplyr,bind_rows)
-importFrom(dplyr,group_by)
-importFrom(dplyr,lead)
-importFrom(dplyr,mutate)
-importFrom(dplyr,pull)
-importFrom(dplyr,summarise)
-importFrom(dplyr,ungroup)
-importFrom(formula.tools,lhs)
-importFrom(formula.tools,rhs)
+importFrom(dplyr,
+  arrange,
+  bind_rows,
+  group_by,
+  lead,
+  mutate,
+  pull,
+  summarise,
+  ungroup
+)
+importFrom(formula.tools,
+  lhs,
+  rhs
+)
 importFrom(ggdist,stat_halfeye)
-importFrom(ggplot2,aes)
-importFrom(ggplot2,coord_cartesian)
-importFrom(ggplot2,element_text)
-importFrom(ggplot2,geom_path)
-importFrom(ggplot2,ggplot)
-importFrom(ggplot2,labs)
-importFrom(ggplot2,scale_y_continuous)
-importFrom(ggplot2,sec_axis)
-importFrom(ggplot2,theme)
-importFrom(ggplot2,theme_minimal)
+importFrom(ggplot2,
+  aes,
+  coord_cartesian,
+  element_text,
+  geom_path,
+  ggplot,
+  labs,
+  scale_y_continuous,
+  sec_axis,
+  theme,
+  theme_minimal
+)
 importFrom(magrittr,"%>%")
-importFrom(rlang,"!!")
-importFrom(rlang,":=")
-importFrom(rlang,.data)
-importFrom(rlang,sym)
-importFrom(stats,AIC)
-importFrom(stats,aggregate)
-importFrom(stats,as.formula)
-importFrom(stats,coef)
-importFrom(stats,filter)
-importFrom(stats,formula)
-importFrom(stats,na.omit)
-importFrom(stats,nls)
-importFrom(stats,optim)
-importFrom(stats,sd)
-importFrom(stats,setNames)
-importFrom(stats,var)
-importFrom(stats,weighted.mean)
-importFrom(stats,xtabs)
+importFrom(rlang,
+  "!!",
+  ":=",
+  .data,
+  sym
+)
+importFrom(stats,
+  AIC,
+  aggregate,
+  as.formula,
+  coef,
+  filter,
+  formula,
+  na.omit,
+  nls,
+  optim,
+  sd,
+  setNames,
+  var,
+  weighted.mean,
+  xtabs
+)
 importFrom(tibble,tibble)
 importFrom(tidyr,unnest)
 importFrom(utils,tail)

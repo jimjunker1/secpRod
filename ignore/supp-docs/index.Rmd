@@ -1,0 +1,16 @@
+---
+title: "Supplemental Materials for 'Secondary Production and Quantitative Food Webs'"
+author: "Benke, A. C., A. D. Huryn, J. R. Junker"
+output:
+  bookdown::bookdown_site
+documentclass: book
+bibliography: C:\\Users\\jj0895\\Documents\\Projects\\packages\\secpRod\\vignettes\\secpRod-refs.bib
+biblio-style: apalike
+link-citations: true
+description: "supplemental materials for MiSE chapter."
+# engine: knitr
+---
+
+# Preface {-}
+
+These supplemental materials accompany the chapter on secondary production and quantitative food webs.

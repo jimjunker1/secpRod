@@ -1,0 +1,19 @@
+bookdown::gitbook:
+  split_by: section
+  number_sections: true
+  fig_caption: true
+  split_bib: false
+  config:
+    toc:
+      collapse: subsection
+      scroll_highlight: true
+      before: |
+        <li><a href="./">Secondary Production</a></li>
+    toolbar:
+      position: fixed
+    fontsettings:
+      theme: white
+      family: sans
+      size: 2
+    sharing: false
+    search: true

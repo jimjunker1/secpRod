@@ -125,7 +125,8 @@ sf_prod.sample <- function(df = NULL,
   sfTab[,4] <- c(sizesDf[[2]],NA)
 
   # 5) add in the density.loss column
-  sfTab[,5] <- c(NA, (diff(sfTab[,3]) *-1),sfTab[(nrow(sfTab)-1),3])
+  sfTab[,5] <- c(NA, (diff(sfTab[,3]) *-1))
+  sfTab[nrow(sfTab), 5] <- sfTab[(nrow(sfTab)-1),3]
 
   # 6) add in the biomass column
   sfTab[,6] <- sfTab[['ind.mass']] * sfTab[[abunValue]]

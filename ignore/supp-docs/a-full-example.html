@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="" xml:lang="">
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="Chapter 3 A full example | Supplemental Materials for ‘Secondary Production and Quantitative Food Webs’" />
+<meta property="og:type" content="book" />
+
+<meta property="og:description" content="supplemental materials for MiSE chapter." />
+
+
+<meta name="author" content="Benke, A. C., A. D. Huryn, J. R. Junker" />
+
+
+<script type="text/x-mathjax-config">
+MathJax.Hub.Config({
+  TeX: { equationNumbers: { autoNumber: "AMS" } }
+});
+</script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<meta name="description" content="supplemental materials for MiSE chapter.">
+
+<title>Chapter 3 A full example | Supplemental Materials for ‘Secondary Production and Quantitative Food Webs’</title>
+
+<script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link href="libs/bootstrap-3.3.5/css/bootstrap.min.css" rel="stylesheet" />
+<script src="libs/bootstrap-3.3.5/js/bootstrap.min.js"></script>
+<script src="libs/bootstrap-3.3.5/shim/html5shiv.min.js"></script>
+<script src="libs/bootstrap-3.3.5/shim/respond.min.js"></script>
+<style>h1 {font-size: 34px;}
+       h1.title {font-size: 38px;}
+       h2 {font-size: 30px;}
+       h3 {font-size: 24px;}
+       h4 {font-size: 18px;}
+       h5 {font-size: 16px;}
+       h6 {font-size: 12px;}
+       code {color: inherit; background-color: rgba(0, 0, 0, 0.04);}
+       pre:not([class]) { background-color: white }</style>
+<script src="libs/navigation-1.1/tabsets.js"></script>
+<script src="libs/kePrint-0.0.1/kePrint.js"></script>
+<link href="libs/lightable-0.0.1/lightable.css" rel="stylesheet" />
+
+
+<style type="text/css">code{white-space: pre;}</style>
+<style type="text/css">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+    color: #aaaaaa;
+  }
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+code span.at { color: #7d9029; } /* Attribute */
+code span.bn { color: #40a070; } /* BaseN */
+code span.bu { color: #008000; } /* BuiltIn */
+code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+code span.ch { color: #4070a0; } /* Char */
+code span.cn { color: #880000; } /* Constant */
+code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+code span.dt { color: #902000; } /* DataType */
+code span.dv { color: #40a070; } /* DecVal */
+code span.er { color: #ff0000; font-weight: bold; } /* Error */
+code span.ex { } /* Extension */
+code span.fl { color: #40a070; } /* Float */
+code span.fu { color: #06287e; } /* Function */
+code span.im { color: #008000; font-weight: bold; } /* Import */
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+code span.op { color: #666666; } /* Operator */
+code span.ot { color: #007020; } /* Other */
+code span.pp { color: #bc7a00; } /* Preprocessor */
+code span.sc { color: #4070a0; } /* SpecialChar */
+code span.ss { color: #bb6688; } /* SpecialString */
+code span.st { color: #4070a0; } /* String */
+code span.va { color: #19177c; } /* Variable */
+code span.vs { color: #4070a0; } /* VerbatimString */
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+</style>
+<style type="text/css">
+  pre:not([class]) {
+    background-color: white;
+  }
+</style>
+
+
+<style type="text/css">
+/* Used with Pandoc 2.11+ new --citeproc when CSL is used */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}
+</style>
+
+
+<style type = "text/css">
+.main-container {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+code {
+  color: inherit;
+  background-color: rgba(0, 0, 0, 0.04);
+}
+img {
+  max-width:100%;
+  height: auto;
+}
+/* show arrow before summary tag as in bootstrap
+TODO: remove if bootstrap in updated in html_document (rmarkdown#1485) */
+details > summary {
+  display: list-item;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid main-container">
+
+
+<div class="row">
+<div class="col-sm-12">
+<div id="TOC">
+<ul>
+<li class="has-sub"><a href="overview.html#overview" id="toc-overview"><span class="toc-section-number">1</span> Overview</a>
+<ul>
+<li><a href="overview.html#installation" id="toc-installation"><span class="toc-section-number">1.1</span> Installation</a></li>
+<li><a href="overview.html#status-active-development" id="toc-status-active-development"><span class="toc-section-number">1.2</span> Status: Active Development</a></li>
+<li><a href="overview.html#usage" id="toc-usage"><span class="toc-section-number">1.3</span> Usage</a></li>
+<li><a href="overview.html#citation" id="toc-citation"><span class="toc-section-number">1.4</span> Citation</a></li>
+<li><a href="overview.html#contributing" id="toc-contributing"><span class="toc-section-number">1.5</span> Contributing</a></li>
+<li><a href="overview.html#acknowledgments" id="toc-acknowledgments"><span class="toc-section-number">1.6</span> Acknowledgments</a></li>
+</ul></li>
+<li class="has-sub"><a href="a-few-simple-examples.html#a-few-simple-examples" id="toc-a-few-simple-examples"><span class="toc-section-number">2</span> A few simple examples</a>
+<ul>
+<li><a href="a-few-simple-examples.html#introduction" id="toc-introduction"><span class="toc-section-number">2.1</span> Introduction</a></li>
+<li class="has-sub"><a href="a-few-simple-examples.html#a-multi-method-comparison-with-simulated-data" id="toc-a-multi-method-comparison-with-simulated-data"><span class="toc-section-number">2.2</span> A multi-method comparison with simulated data</a>
+<ul>
+<li><a href="a-few-simple-examples.html#increment-summation" id="toc-increment-summation"><span class="toc-section-number">2.2.1</span> Increment-summation</a></li>
+<li><a href="a-few-simple-examples.html#size-frequency" id="toc-size-frequency"><span class="toc-section-number">2.2.2</span> Size-frequency</a></li>
+<li><a href="a-few-simple-examples.html#productionbiomass-ratio" id="toc-productionbiomass-ratio"><span class="toc-section-number">2.2.3</span> Production:Biomass ratio</a></li>
+<li><a href="a-few-simple-examples.html#instantaneous-growth-rate-igr" id="toc-instantaneous-growth-rate-igr"><span class="toc-section-number">2.2.4</span> Instantaneous growth rate (IGR)</a></li>
+</ul></li>
+<li><a href="a-few-simple-examples.html#references" id="toc-references"><span class="toc-section-number">2.3</span> References</a></li>
+</ul></li>
+<li class="has-sub"><a href="a-full-example.html#a-full-example" id="toc-a-full-example"><span class="toc-section-number">3</span> A full example</a>
+<ul>
+<li><a href="a-full-example.html#single-species-walkthrough" id="toc-single-species-walkthrough"><span class="toc-section-number">3.1</span> Single-species walkthrough</a></li>
+<li><a href="a-full-example.html#references-1" id="toc-references-1"><span class="toc-section-number">3.2</span> References</a></li>
+</ul></li>
+<li class="has-sub"><a href="simulating-the-sampling-of-populations.html#simulating-the-sampling-of-populations" id="toc-simulating-the-sampling-of-populations"><span class="toc-section-number">4</span> Simulating the sampling of populations</a>
+<ul>
+<li><a href="simulating-the-sampling-of-populations.html#purpose" id="toc-purpose"><span class="toc-section-number">4.1</span> Purpose</a></li>
+<li><a href="simulating-the-sampling-of-populations.html#simulation-process" id="toc-simulation-process"><span class="toc-section-number">4.2</span> Simulation process</a></li>
+<li class="has-sub"><a href="simulating-the-sampling-of-populations.html#single-cohort" id="toc-single-cohort"><span class="toc-section-number">4.3</span> Single cohort</a>
+<ul>
+<li><a href="simulating-the-sampling-of-populations.html#load-summarise-and-visualize-the-simulated-sampling-data" id="toc-load-summarise-and-visualize-the-simulated-sampling-data"><span class="toc-section-number">4.3.1</span> Load, summarise, and visualize the simulated sampling data</a></li>
+</ul></li>
+<li><a href="simulating-the-sampling-of-populations.html#references-2" id="toc-references-2"><span class="toc-section-number">4.4</span> References</a></li>
+</ul></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="row">
+<div class="col-sm-12">
+<div id="a-full-example" class="section level1" number="3">
+<h1><span class="header-section-number">Chapter 3</span> A full example</h1>
+<p>Currently, the analysis is fully implemented for multiple methods including: increment-summation, size-frequency, production:biomass ratio, and instantaneous growth rate. This walk through will outline a full example to calculate secondary production using the full workflow from sample data of length classes to the estimation of secondary production for whole communities. Load the package with <code>library(secpRod)</code>.</p>
+<p>The package comes with a number of data sets of macroinvertebrate species and community data:</p>
+<ol style="list-style-type: decimal">
+<li><p>simulated data set of a single univoltine species accessed with <code>data("singleCohortSim")</code></p></li>
+<li><p>a full community data set from <span class="citation">Junker and Cross (<a href="#ref-junker2014">2014</a>)</span> that can be accessed with <code>data("wbtData")</code></p></li>
+</ol>
+<p>The simulated data set is a single data frame of artificially sampled size-frequency data through time. This is used in the <a href="https://jimjunker1.github.io/secpRod/articles/simple-example.html">“A few simple examples” vignette</a>. Here we walk through the full community data set to showcase the full workflow of <code>secpRod</code>.</p>
+<p>First, load the data set with:</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb11-1"><a href="a-full-example.html#cb11-1" tabindex="-1"></a></span>
+<span id="cb11-2"><a href="a-full-example.html#cb11-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;wbtData&quot;</span>, <span class="at">package=</span><span class="st">&quot;secpRod&quot;</span>)</span></code></pre></div>
+<div id="single-species-walkthrough" class="section level2" number="3.1">
+<h2><span class="header-section-number">3.1</span> Single-species walkthrough</h2>
+<p>A quick walkthrough of the calculation of secondary production for a single species.</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb12-1"><a href="a-full-example.html#cb12-1" tabindex="-1"></a><span class="do">## isolate a single species data frame from sampleInfo object</span></span>
+<span id="cb12-2"><a href="a-full-example.html#cb12-2" tabindex="-1"></a></span>
+<span id="cb12-3"><a href="a-full-example.html#cb12-3" tabindex="-1"></a>chironomid <span class="ot">&lt;-</span> wbtData[[<span class="st">&quot;sampleInfo&quot;</span>]][[<span class="st">&quot;Chironomidae&quot;</span>]]</span>
+<span id="cb12-4"><a href="a-full-example.html#cb12-4" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="a-full-example.html#cb12-5" tabindex="-1"></a><span class="do">## let&#39;s take a look at the data set</span></span>
+<span id="cb12-6"><a href="a-full-example.html#cb12-6" tabindex="-1"></a><span class="fu">head</span>(chironomid, <span class="dv">10</span>)</span>
+<span id="cb12-7"><a href="a-full-example.html#cb12-7" tabindex="-1"></a><span class="co">#&gt; # A tibble: 10 × 5</span></span>
+<span id="cb12-8"><a href="a-full-example.html#cb12-8" tabindex="-1"></a><span class="co">#&gt;    taxonID      repID dateID              lengthClass  n_m2</span></span>
+<span id="cb12-9"><a href="a-full-example.html#cb12-9" tabindex="-1"></a><span class="co">#&gt;    &lt;chr&gt;        &lt;dbl&gt; &lt;dttm&gt;                    &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb12-10"><a href="a-full-example.html#cb12-10" tabindex="-1"></a><span class="co">#&gt;  1 Chironomidae     1 2008-07-17 00:00:00         0.5   0  </span></span>
+<span id="cb12-11"><a href="a-full-example.html#cb12-11" tabindex="-1"></a><span class="co">#&gt;  2 Chironomidae     1 2008-07-17 00:00:00         1    20.8</span></span>
+<span id="cb12-12"><a href="a-full-example.html#cb12-12" tabindex="-1"></a><span class="co">#&gt;  3 Chironomidae     1 2008-07-17 00:00:00         2    83.3</span></span>
+<span id="cb12-13"><a href="a-full-example.html#cb12-13" tabindex="-1"></a><span class="co">#&gt;  4 Chironomidae     1 2008-07-17 00:00:00         3   177. </span></span>
+<span id="cb12-14"><a href="a-full-example.html#cb12-14" tabindex="-1"></a><span class="co">#&gt;  5 Chironomidae     1 2008-07-17 00:00:00         4   135. </span></span>
+<span id="cb12-15"><a href="a-full-example.html#cb12-15" tabindex="-1"></a><span class="co">#&gt;  6 Chironomidae     1 2008-07-17 00:00:00         5   135. </span></span>
+<span id="cb12-16"><a href="a-full-example.html#cb12-16" tabindex="-1"></a><span class="co">#&gt;  7 Chironomidae     1 2008-07-17 00:00:00         6   198. </span></span>
+<span id="cb12-17"><a href="a-full-example.html#cb12-17" tabindex="-1"></a><span class="co">#&gt;  8 Chironomidae     1 2008-07-17 00:00:00         7    72.9</span></span>
+<span id="cb12-18"><a href="a-full-example.html#cb12-18" tabindex="-1"></a><span class="co">#&gt;  9 Chironomidae     1 2008-07-17 00:00:00         8    20.8</span></span>
+<span id="cb12-19"><a href="a-full-example.html#cb12-19" tabindex="-1"></a><span class="co">#&gt; 10 Chironomidae     1 2008-07-17 00:00:00         9     0</span></span></code></pre></div>
+<p>The data contain all the replicates of density and body length distributions in long format. This format differs from the simulated data in <a href="https://jimjunker1.github.io/secpRod/articles/simple-example.html">“A few simple examples” vignette</a>, in three specific ways to showcase the flexibility of data inputs: 1) the date information, <code>dateID</code> is input as a POSIX object, 2) the length and density information, <code>lengthClass</code> and <code>n_m2</code> are non-default column names, and 3) there is no individual mass values associated with the size classes. Let’s walk through a single taxonomic group. First, let’s modify the <code>taxaInfo</code> associated with this group.</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb13-1"><a href="a-full-example.html#cb13-1" tabindex="-1"></a></span>
+<span id="cb13-2"><a href="a-full-example.html#cb13-2" tabindex="-1"></a>taxaInfo <span class="ot">=</span> wbtData[[<span class="st">&#39;taxaInfo&#39;</span>]]</span>
+<span id="cb13-3"><a href="a-full-example.html#cb13-3" tabindex="-1"></a></span>
+<span id="cb13-4"><a href="a-full-example.html#cb13-4" tabindex="-1"></a>chiroInfo <span class="ot">=</span> <span class="fu">subset</span>(taxaInfo, taxonID <span class="sc">==</span> <span class="st">&quot;Chironomidae&quot;</span>)</span>
+<span id="cb13-5"><a href="a-full-example.html#cb13-5" tabindex="-1"></a></span>
+<span id="cb13-6"><a href="a-full-example.html#cb13-6" tabindex="-1"></a><span class="co"># remove an old column</span></span>
+<span id="cb13-7"><a href="a-full-example.html#cb13-7" tabindex="-1"></a>chiroInfo<span class="sc">$</span>g.a <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb13-8"><a href="a-full-example.html#cb13-8" tabindex="-1"></a></span>
+<span id="cb13-9"><a href="a-full-example.html#cb13-9" tabindex="-1"></a><span class="co"># let&#39;s set the mass formula to a different format</span></span>
+<span id="cb13-10"><a href="a-full-example.html#cb13-10" tabindex="-1"></a>chiroInfo<span class="sc">$</span>massForm <span class="ot">&lt;-</span> <span class="st">&quot;mass~(a*lengthClass^b)*percAsh&quot;</span></span>
+<span id="cb13-11"><a href="a-full-example.html#cb13-11" tabindex="-1"></a></span>
+<span id="cb13-12"><a href="a-full-example.html#cb13-12" tabindex="-1"></a><span class="co"># finally, let&#39;s set the growth formula to the Huryn 1990</span></span>
+<span id="cb13-13"><a href="a-full-example.html#cb13-13" tabindex="-1"></a>chiroInfo<span class="sc">$</span>growthForm <span class="ot">&lt;-</span> <span class="st">&quot;g_d~0.051 - 0.068*log(lengthClass) + 0.006*tempC&quot;</span></span>
+<span id="cb13-14"><a href="a-full-example.html#cb13-14" tabindex="-1"></a></span>
+<span id="cb13-15"><a href="a-full-example.html#cb13-15" tabindex="-1"></a>chiroInfo<span class="sc">$</span>wrap <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div>
+<p>The first step is to convert length to mass for estimating biomass patterns. Here we use the <code>convert_length_to_mass()</code> function, which adds a column of the individual masses based on the length-to-mass formula and coefficients in taxaInfo.</p>
+<p>We can take a look at what this looks like:</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb14-1"><a href="a-full-example.html#cb14-1" tabindex="-1"></a></span>
+<span id="cb14-2"><a href="a-full-example.html#cb14-2" tabindex="-1"></a>chiroInfo</span>
+<span id="cb14-3"><a href="a-full-example.html#cb14-3" tabindex="-1"></a><span class="co">#&gt; # A tibble: 1 × 13</span></span>
+<span id="cb14-4"><a href="a-full-example.html#cb14-4" tabindex="-1"></a><span class="co">#&gt; # Groups:   taxonID [1]</span></span>
+<span id="cb14-5"><a href="a-full-example.html#cb14-5" tabindex="-1"></a><span class="co">#&gt;   taxonID massForm     a     b percAsh method growthForm min.cpi max.cpi    pb min.growth</span></span>
+<span id="cb14-6"><a href="a-full-example.html#cb14-6" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;   &lt;chr&gt;    &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt; &lt;chr&gt;  &lt;chr&gt;        &lt;dbl&gt;   &lt;dbl&gt; &lt;dbl&gt;      &lt;dbl&gt;</span></span>
+<span id="cb14-7"><a href="a-full-example.html#cb14-7" tabindex="-1"></a><span class="co">#&gt; 1 Chiron… mass~(a… 0.006  2.77     5.6 sf     g_d~0.051…     335     365   5.8      0.001</span></span>
+<span id="cb14-8"><a href="a-full-example.html#cb14-8" tabindex="-1"></a><span class="co">#&gt; # ℹ 2 more variables: notes &lt;chr&gt;, wrap &lt;lgl&gt;</span></span></code></pre></div>
+<p>Information on its use can be viewed with <code>?convert_length_to_mass</code></p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb15-1"><a href="a-full-example.html#cb15-1" tabindex="-1"></a></span>
+<span id="cb15-2"><a href="a-full-example.html#cb15-2" tabindex="-1"></a>chiroMass <span class="ot">=</span> <span class="fu">convert_length_to_mass</span>(<span class="at">taxaSampleList =</span> chironomid,</span>
+<span id="cb15-3"><a href="a-full-example.html#cb15-3" tabindex="-1"></a>                                         <span class="at">taxaInfo =</span> chiroInfo,</span>
+<span id="cb15-4"><a href="a-full-example.html#cb15-4" tabindex="-1"></a>                                         <span class="at">lengthValue =</span> <span class="st">&#39;lengthClass&#39;</span>,</span>
+<span id="cb15-5"><a href="a-full-example.html#cb15-5" tabindex="-1"></a>                                         <span class="at">massValue =</span> <span class="st">&#39;mass&#39;</span>)</span>
+<span id="cb15-6"><a href="a-full-example.html#cb15-6" tabindex="-1"></a></span>
+<span id="cb15-7"><a href="a-full-example.html#cb15-7" tabindex="-1"></a><span class="fu">head</span>(chiroMass)</span>
+<span id="cb15-8"><a href="a-full-example.html#cb15-8" tabindex="-1"></a><span class="co">#&gt; # A tibble: 6 × 6</span></span>
+<span id="cb15-9"><a href="a-full-example.html#cb15-9" tabindex="-1"></a><span class="co">#&gt;   taxonID      repID dateID              lengthClass  n_m2    mass</span></span>
+<span id="cb15-10"><a href="a-full-example.html#cb15-10" tabindex="-1"></a><span class="co">#&gt;   &lt;chr&gt;        &lt;dbl&gt; &lt;dttm&gt;                    &lt;dbl&gt; &lt;dbl&gt;   &lt;dbl&gt;</span></span>
+<span id="cb15-11"><a href="a-full-example.html#cb15-11" tabindex="-1"></a><span class="co">#&gt; 1 Chironomidae     1 2008-07-17 00:00:00         0.5   0   0.00493</span></span>
+<span id="cb15-12"><a href="a-full-example.html#cb15-12" tabindex="-1"></a><span class="co">#&gt; 2 Chironomidae     1 2008-07-17 00:00:00         1    20.8 0.0336 </span></span>
+<span id="cb15-13"><a href="a-full-example.html#cb15-13" tabindex="-1"></a><span class="co">#&gt; 3 Chironomidae     1 2008-07-17 00:00:00         2    83.3 0.229  </span></span>
+<span id="cb15-14"><a href="a-full-example.html#cb15-14" tabindex="-1"></a><span class="co">#&gt; 4 Chironomidae     1 2008-07-17 00:00:00         3   177.  0.705  </span></span>
+<span id="cb15-15"><a href="a-full-example.html#cb15-15" tabindex="-1"></a><span class="co">#&gt; 5 Chironomidae     1 2008-07-17 00:00:00         4   135.  1.56   </span></span>
+<span id="cb15-16"><a href="a-full-example.html#cb15-16" tabindex="-1"></a><span class="co">#&gt; 6 Chironomidae     1 2008-07-17 00:00:00         5   135.  2.90</span></span></code></pre></div>
+<p>From here you can view the size frequency histograms using the <code>plot_cohorts()</code> function. Check out the function options with <code>?plot_cohorts</code>.</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb16-1"><a href="a-full-example.html#cb16-1" tabindex="-1"></a><span class="fu">plot_cohorts</span>(<span class="at">taxaSampleListMass =</span> chiroMass,</span>
+<span id="cb16-2"><a href="a-full-example.html#cb16-2" tabindex="-1"></a>             <span class="at">param =</span> <span class="st">&#39;length&#39;</span>,</span>
+<span id="cb16-3"><a href="a-full-example.html#cb16-3" tabindex="-1"></a>             <span class="at">lengthValue =</span> <span class="st">&#39;lengthClass&#39;</span>,</span>
+<span id="cb16-4"><a href="a-full-example.html#cb16-4" tabindex="-1"></a>             <span class="at">abunValue =</span> <span class="st">&#39;n_m2&#39;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/plot%20cohort%20lengths-1.png" width="672" /></p>
+<p>These figures can be helpful for identifying cohort structures and getting ballpark cohort production intervals (CPI) for species when estimating production using the size-frequency method. In this case, we see there is not much for distinguishable cohort structure, such as clear drops in density and concurrent increases in mass over time. Rather, there is a fairly consistent length structure and variable density over time.</p>
+<p>We can also plot this taxa using mass as the size variable:</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb17-1"><a href="a-full-example.html#cb17-1" tabindex="-1"></a><span class="fu">plot_cohorts</span>(<span class="at">taxaSampleListMass =</span> chiroMass,</span>
+<span id="cb17-2"><a href="a-full-example.html#cb17-2" tabindex="-1"></a>             <span class="at">param =</span> <span class="st">&#39;mass&#39;</span>,</span>
+<span id="cb17-3"><a href="a-full-example.html#cb17-3" tabindex="-1"></a>             <span class="at">massValue =</span> <span class="st">&#39;mass&#39;</span>,</span>
+<span id="cb17-4"><a href="a-full-example.html#cb17-4" tabindex="-1"></a>             <span class="at">abunValue =</span> <span class="st">&#39;n_m2&#39;</span>)</span></code></pre></div>
+<p><img src="_main_files/figure-html/plot%20cohort%20masses-1.png" width="672" /></p>
+<p>This shows a similar lack of structure. This is not surprising given the life history of this taxa. This suggest we should use a non-cohort method for estimating production in this case. Let’s use the instantaneous growth rate method, using the growth equation from <span class="citation">Huryn (<a href="#ref-huryn1990">1990</a>)</span>.</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb18-1"><a href="a-full-example.html#cb18-1" tabindex="-1"></a><span class="co"># setting the method to &#39;igr&#39;</span></span>
+<span id="cb18-2"><a href="a-full-example.html#cb18-2" tabindex="-1"></a></span>
+<span id="cb18-3"><a href="a-full-example.html#cb18-3" tabindex="-1"></a>chiroInfo<span class="sc">$</span>method <span class="ot">&lt;-</span> <span class="st">&#39;igr&#39;</span></span></code></pre></div>
+<p>The function <code>calc_production()</code> is the workhorse function that will estimate population or community production.</p>
+<p>To apply it to our single species example, we input the sample information and taxa information along with how many bootstraps we would like. Further, because we are using the instantaneous growth method, we also provide some environmental data to inform the growth rates, in this case mean monthly temperature, <code>tempC</code>.</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb19-1"><a href="a-full-example.html#cb19-1" tabindex="-1"></a></span>
+<span id="cb19-2"><a href="a-full-example.html#cb19-2" tabindex="-1"></a>envData <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb19-3"><a href="a-full-example.html#cb19-3" tabindex="-1"></a>  <span class="at">dateID =</span> <span class="fu">as.Date</span>(<span class="fu">unique</span>(<span class="fu">unlist</span>(chiroMass<span class="sc">$</span>dateID))),</span>
+<span id="cb19-4"><a href="a-full-example.html#cb19-4" tabindex="-1"></a>  <span class="at">tempC =</span> <span class="fu">c</span>(<span class="fl">13.69</span>,<span class="fl">9.45</span>,<span class="fl">4.03</span>,<span class="fl">0.78</span>,<span class="fl">0.14</span>,<span class="fl">0.21</span>,<span class="fl">1.28</span>,<span class="dv">4</span>,<span class="fl">7.33</span>,<span class="fl">10.51</span>)</span>
+<span id="cb19-5"><a href="a-full-example.html#cb19-5" tabindex="-1"></a>  )</span>
+<span id="cb19-6"><a href="a-full-example.html#cb19-6" tabindex="-1"></a></span>
+<span id="cb19-7"><a href="a-full-example.html#cb19-7" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1312</span>)</span>
+<span id="cb19-8"><a href="a-full-example.html#cb19-8" tabindex="-1"></a><span class="fu">calc_production</span>(</span>
+<span id="cb19-9"><a href="a-full-example.html#cb19-9" tabindex="-1"></a>  <span class="at">taxaSampleListMass =</span> chiroMass,</span>
+<span id="cb19-10"><a href="a-full-example.html#cb19-10" tabindex="-1"></a>  <span class="at">taxaInfo =</span> chiroInfo,</span>
+<span id="cb19-11"><a href="a-full-example.html#cb19-11" tabindex="-1"></a>  <span class="at">bootNum =</span> <span class="dv">10</span>,</span>
+<span id="cb19-12"><a href="a-full-example.html#cb19-12" tabindex="-1"></a>  <span class="at">wrap =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-13"><a href="a-full-example.html#cb19-13" tabindex="-1"></a>  <span class="at">taxaSummary =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb19-14"><a href="a-full-example.html#cb19-14" tabindex="-1"></a>  <span class="at">lengthValue =</span> <span class="st">&#39;lengthClass&#39;</span>,</span>
+<span id="cb19-15"><a href="a-full-example.html#cb19-15" tabindex="-1"></a>  <span class="at">massValue =</span> <span class="st">&#39;mass&#39;</span>,</span>
+<span id="cb19-16"><a href="a-full-example.html#cb19-16" tabindex="-1"></a>  <span class="at">abunValue =</span> <span class="st">&#39;n_m2&#39;</span>,</span>
+<span id="cb19-17"><a href="a-full-example.html#cb19-17" tabindex="-1"></a>  <span class="at">dateCol =</span> <span class="st">&#39;dateID&#39;</span>,</span>
+<span id="cb19-18"><a href="a-full-example.html#cb19-18" tabindex="-1"></a>  <span class="at">repCol =</span> <span class="st">&#39;repID&#39;</span>,</span>
+<span id="cb19-19"><a href="a-full-example.html#cb19-19" tabindex="-1"></a>  <span class="at">envData =</span> envData</span>
+<span id="cb19-20"><a href="a-full-example.html#cb19-20" tabindex="-1"></a>)</span>
+<span id="cb19-21"><a href="a-full-example.html#cb19-21" tabindex="-1"></a><span class="co">#&gt; $P.boots</span></span>
+<span id="cb19-22"><a href="a-full-example.html#cb19-22" tabindex="-1"></a><span class="co">#&gt;            [,1]     [,2]     [,3]     [,4]     [,5]     [,6]     [,7]     [,8]    </span></span>
+<span id="cb19-23"><a href="a-full-example.html#cb19-23" tabindex="-1"></a><span class="co">#&gt; P.ann.samp 1977.99  2525.241 3105.415 2565.281 3130.709 2083.44  2514.561 2491.577</span></span>
+<span id="cb19-24"><a href="a-full-example.html#cb19-24" tabindex="-1"></a><span class="co">#&gt; B.ann.samp 828.494  1099.962 927.4515 955.3265 1147.914 775.4065 940.7444 862.0506</span></span>
+<span id="cb19-25"><a href="a-full-example.html#cb19-25" tabindex="-1"></a><span class="co">#&gt; N.ann.samp 918.7271 1208.345 1232.868 1146.944 1347.884 876.9376 1100.208 1014.737</span></span>
+<span id="cb19-26"><a href="a-full-example.html#cb19-26" tabindex="-1"></a><span class="co">#&gt;            [,9]     [,10]   </span></span>
+<span id="cb19-27"><a href="a-full-example.html#cb19-27" tabindex="-1"></a><span class="co">#&gt; P.ann.samp 3800.59  2293.374</span></span>
+<span id="cb19-28"><a href="a-full-example.html#cb19-28" tabindex="-1"></a><span class="co">#&gt; B.ann.samp 999.5042 744.874 </span></span>
+<span id="cb19-29"><a href="a-full-example.html#cb19-29" tabindex="-1"></a><span class="co">#&gt; N.ann.samp 1193.647 1035.097</span></span>
+<span id="cb19-30"><a href="a-full-example.html#cb19-30" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-31"><a href="a-full-example.html#cb19-31" tabindex="-1"></a><span class="co">#&gt; $taxaSummary</span></span>
+<span id="cb19-32"><a href="a-full-example.html#cb19-32" tabindex="-1"></a><span class="co">#&gt; $taxaSummary$taxonID</span></span>
+<span id="cb19-33"><a href="a-full-example.html#cb19-33" tabindex="-1"></a><span class="co">#&gt; [1] &quot;Chironomidae&quot;</span></span>
+<span id="cb19-34"><a href="a-full-example.html#cb19-34" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-35"><a href="a-full-example.html#cb19-35" tabindex="-1"></a><span class="co">#&gt; $taxaSummary$method</span></span>
+<span id="cb19-36"><a href="a-full-example.html#cb19-36" tabindex="-1"></a><span class="co">#&gt; [1] &quot;igr&quot;</span></span>
+<span id="cb19-37"><a href="a-full-example.html#cb19-37" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-38"><a href="a-full-example.html#cb19-38" tabindex="-1"></a><span class="co">#&gt; $taxaSummary$P.ann.samp</span></span>
+<span id="cb19-39"><a href="a-full-example.html#cb19-39" tabindex="-1"></a><span class="co">#&gt; [1] 2464.977</span></span>
+<span id="cb19-40"><a href="a-full-example.html#cb19-40" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-41"><a href="a-full-example.html#cb19-41" tabindex="-1"></a><span class="co">#&gt; $taxaSummary$pb</span></span>
+<span id="cb19-42"><a href="a-full-example.html#cb19-42" tabindex="-1"></a><span class="co">#&gt; [1] 2.844627</span></span>
+<span id="cb19-43"><a href="a-full-example.html#cb19-43" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-44"><a href="a-full-example.html#cb19-44" tabindex="-1"></a><span class="co">#&gt; $taxaSummary$meanN</span></span>
+<span id="cb19-45"><a href="a-full-example.html#cb19-45" tabindex="-1"></a><span class="co">#&gt; [1] 1011.622</span></span>
+<span id="cb19-46"><a href="a-full-example.html#cb19-46" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-47"><a href="a-full-example.html#cb19-47" tabindex="-1"></a><span class="co">#&gt; $taxaSummary$meanB</span></span>
+<span id="cb19-48"><a href="a-full-example.html#cb19-48" tabindex="-1"></a><span class="co">#&gt; [1] 866.5376</span></span>
+<span id="cb19-49"><a href="a-full-example.html#cb19-49" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-50"><a href="a-full-example.html#cb19-50" tabindex="-1"></a><span class="co">#&gt; $taxaSummary$meanIndMass</span></span>
+<span id="cb19-51"><a href="a-full-example.html#cb19-51" tabindex="-1"></a><span class="co">#&gt; [1] 0.8565827</span></span>
+<span id="cb19-52"><a href="a-full-example.html#cb19-52" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb19-53"><a href="a-full-example.html#cb19-53" tabindex="-1"></a><span class="co">#&gt; $taxaSummary$datesInfo</span></span>
+<span id="cb19-54"><a href="a-full-example.html#cb19-54" tabindex="-1"></a><span class="co">#&gt;        dateID  N n_m2_mean   n_m2_sd biomass_mean biomass_sd production</span></span>
+<span id="cb19-55"><a href="a-full-example.html#cb19-55" tabindex="-1"></a><span class="co">#&gt; 1  2008-07-17 10  475.0000  408.6969     865.9706   912.5493  660.60224</span></span>
+<span id="cb19-56"><a href="a-full-example.html#cb19-56" tabindex="-1"></a><span class="co">#&gt; 2  2008-08-13 10  861.6751 1212.5305     741.4426  1103.1644  595.43852</span></span>
+<span id="cb19-57"><a href="a-full-example.html#cb19-57" tabindex="-1"></a><span class="co">#&gt; 3  2008-09-23 10 1357.5977 1837.5083     688.3785   552.1911  156.66332</span></span>
+<span id="cb19-58"><a href="a-full-example.html#cb19-58" tabindex="-1"></a><span class="co">#&gt; 4  2008-10-26 10 1804.5430 1067.5783     962.2140   739.8756   87.41918</span></span>
+<span id="cb19-59"><a href="a-full-example.html#cb19-59" tabindex="-1"></a><span class="co">#&gt; 5  2008-11-23 10  921.1053  869.1099     764.4288   563.0330   32.59893</span></span>
+<span id="cb19-60"><a href="a-full-example.html#cb19-60" tabindex="-1"></a><span class="co">#&gt; 6  2008-12-17 10 1103.2950 1020.8328     939.2751  1340.2913   84.86127</span></span>
+<span id="cb19-61"><a href="a-full-example.html#cb19-61" tabindex="-1"></a><span class="co">#&gt; 7  2009-02-03  8  401.1773  427.6119     308.7145   244.7629   52.93343</span></span>
+<span id="cb19-62"><a href="a-full-example.html#cb19-62" tabindex="-1"></a><span class="co">#&gt; 8  2009-04-07 10 2818.0049 3896.7681    2167.6043  2701.3540  436.55304</span></span>
+<span id="cb19-63"><a href="a-full-example.html#cb19-63" tabindex="-1"></a><span class="co">#&gt; 9  2009-05-16 10  709.5295  709.9744    1327.3375  1684.6170  211.71457</span></span>
+<span id="cb19-64"><a href="a-full-example.html#cb19-64" tabindex="-1"></a><span class="co">#&gt; 10 2009-06-23 10  292.2737  320.8707     222.3751   238.1173  133.32871</span></span>
+<span id="cb19-65"><a href="a-full-example.html#cb19-65" tabindex="-1"></a><span class="co">#&gt; 11 2009-07-16 NA  592.2648  819.2050    1096.6540  1915.9020   12.86336</span></span></code></pre></div>
+</div>
+<div id="references-1" class="section level2" number="3.2">
+<h2><span class="header-section-number">3.2</span> References</h2>
+
+</div>
+</div>
+<h3>References</h3>
+<div id="refs" class="references csl-bib-body hanging-indent" entry-spacing="0">
+<div id="ref-huryn1990" class="csl-entry">
+Huryn, Alexander D. 1990. <span>“Growth and Voltinism of Lotic Midge Larvae: <span>Patterns</span> Across an <span>Appalachian Mountain</span> Basin.”</span> <em>Limnology and Oceanography</em> 35 (2): 339–51. <a href="https://doi.org/10.4319/lo.1990.35.2.0339">https://doi.org/10.4319/lo.1990.35.2.0339</a>.
+</div>
+<div id="ref-junker2014" class="csl-entry">
+Junker, James R., and Wyatt F. Cross. 2014. <span>“Seasonality in the Trophic Basis of a Temperate Stream Invertebrate Assemblage: <span>Importance</span> of Temperature and Food Quality.”</span> <em>Limnology and Oceanography</em> 59 (2): 507–18. <a href="https://doi.org/10.4319/lo.2014.59.2.0507">https://doi.org/10.4319/lo.2014.59.2.0507</a>.
+</div>
+</div>
+<p style="text-align: center;">
+<a href="a-few-simple-examples.html"><button class="btn btn-default">Previous</button></a>
+<a href="simulating-the-sampling-of-populations.html"><button class="btn btn-default">Next</button></a>
+</p>
+</div>
+</div>
+
+
+</div>
+
+<script>
+
+// add bootstrap table styles to pandoc tables
+$(document).ready(function () {
+  $('tr.header').parent('thead').parent('table').addClass('table table-condensed');
+});
+
+</script>
+
+</body>
+</html>

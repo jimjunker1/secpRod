@@ -1,0 +1,137 @@
+# A full example
+
+Currently, the analysis is fully implemented for multiple methods including: increment-summation, size-frequency, production:biomass ratio, and instantaneous growth rate. This walk through will outline a full example to calculate secondary production using the full workflow from sample data of length classes to the estimation of secondary production for whole communities. Load the package with `library(secpRod)`.
+
+The package comes with a number of data sets of macroinvertebrate species and community data:
+
+1) simulated data set of a single univoltine species accessed with `data("singleCohortSim")`
+
+2) a full community data set from @junker2014 that can be accessed with `data("wbtData")`
+
+The simulated data set is a single data frame of artificially sampled size-frequency data through time. This is used in the ["A few simple examples" vignette](https://jimjunker1.github.io/secpRod/articles/simple-example.html). Here we walk through the full community data set to showcase the full workflow of `secpRod`.
+
+First, load the data set with:
+
+```{r load-wbt-data, echo=TRUE, eval=TRUE}
+
+data("wbtData", package="secpRod")
+```
+
+## Single-species walkthrough
+
+A quick walkthrough of the calculation of secondary production for a single species.
+
+```{r single species data prep, echo =TRUE, include=TRUE}
+## isolate a single species data frame from sampleInfo object
+
+chironomid <- wbtData[["sampleInfo"]][["Chironomidae"]]
+
+## let's take a look at the data set
+head(chironomid, 10)
+
+```
+
+The data contain all the replicates of density and body length distributions in long format. This format differs from the simulated data in ["A few simple examples" vignette](https://jimjunker1.github.io/secpRod/articles/simple-example.html), in three specific ways to showcase the flexibility of data inputs: 1) the date information, `dateID` is input as a POSIX object, 2) the length and density information, `lengthClass` and `n_m2` are non-default column names, and 3) there is no individual mass values associated with the size classes. Let's walk through a single taxonomic group. First, let's modify the `taxaInfo` associated with this group. 
+
+```{r chiro LM form, echo=TRUE}
+
+taxaInfo = wbtData[['taxaInfo']]
+
+chiroInfo = subset(taxaInfo, taxonID == "Chironomidae")
+
+# remove an old column
+chiroInfo$g.a <- NULL
+
+# let's set the mass formula to a different format
+chiroInfo$massForm <- "mass~(a*lengthClass^b)*percAsh"
+
+# finally, let's set the growth formula to the Huryn 1990
+chiroInfo$growthForm <- "g_d~0.051 - 0.068*log(lengthClass) + 0.006*tempC"
+
+chiroInfo$wrap <- TRUE
+
+```
+
+The first step is to convert length to mass for estimating biomass patterns. Here we use the `convert_length_to_mass()` function, which adds a column of the individual masses based on the length-to-mass formula and coefficients in taxaInfo.
+
+We can take a look at what this looks like:
+
+```{r chiro-view}
+
+chiroInfo
+
+```
+
+Information on its use can be viewed with `?convert_length_to_mass`
+
+```{r length to mass, include=TRUE, echo=TRUE}
+
+chiroMass = convert_length_to_mass(taxaSampleList = chironomid,
+                                         taxaInfo = chiroInfo,
+                                         lengthValue = 'lengthClass',
+                                         massValue = 'mass')
+
+head(chiroMass)
+
+```
+
+From here you can view the size frequency histograms using the `plot_cohorts()` function. Check out the function options with `?plot_cohorts`.
+
+```{r plot cohort lengths, include=TRUE, echo=TRUE, warning=FALSE, message=FALSE}
+plot_cohorts(taxaSampleListMass = chiroMass,
+             param = 'length',
+             lengthValue = 'lengthClass',
+             abunValue = 'n_m2')
+
+```
+
+These figures can be helpful for identifying cohort structures and getting ballpark cohort production intervals (CPI) for species when estimating production using the size-frequency method. In this case, we see there is not much for distinguishable cohort structure, such as clear drops in density and concurrent increases in mass over time. Rather, there is a fairly consistent length structure and variable density over time. 
+
+We can also plot this taxa using mass as the size variable:
+
+```{r plot cohort masses, include=TRUE, echo=TRUE, warning=FALSE, message=FALSE}
+plot_cohorts(taxaSampleListMass = chiroMass,
+             param = 'mass',
+             massValue = 'mass',
+             abunValue = 'n_m2')
+
+```
+
+This shows a similar lack of structure. This is not surprising given the life history of this taxa. This suggest we should use a non-cohort method for estimating production in this case. Let's use the instantaneous growth rate method, using the growth equation from @huryn1990.
+
+```{r set-IGR-method, eval=TRUE, echo=TRUE}
+# setting the method to 'igr'
+
+chiroInfo$method <- 'igr'
+
+```
+
+The function `calc_production()` is the workhorse function that will estimate population or community production.
+
+To apply it to our single species example, we input the sample information and taxa information along with how many bootstraps we would like. Further, because we are using the instantaneous growth method, we also provide some environmental data to inform the growth rates, in this case mean monthly temperature, `tempC`.
+
+```{r single-species-production,include=TRUE, echo=TRUE, warning=FALSE, message=FALSE, eval = TRUE}
+
+envData <- data.frame(
+  dateID = as.Date(unique(unlist(chiroMass$dateID))),
+  tempC = c(13.69,9.45,4.03,0.78,0.14,0.21,1.28,4,7.33,10.51)
+  )
+
+set.seed(1312)
+calc_production(
+  taxaSampleListMass = chiroMass,
+  taxaInfo = chiroInfo,
+  bootNum = 10,
+  wrap = TRUE,
+  taxaSummary = TRUE,
+  lengthValue = 'lengthClass',
+  massValue = 'mass',
+  abunValue = 'n_m2',
+  dateCol = 'dateID',
+  repCol = 'repID',
+  envData = envData
+)
+
+```
+
+## References
