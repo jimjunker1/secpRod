@@ -360,6 +360,12 @@ calc_production(
 
 ### Size-frequency
 
+**The size frequency method is inappropriate for the single cohort
+example used here and will overestimate production. We use this as an
+example for describing package functions. Cohort approaches such as the
+increment-summation or removal-summation should be used for univoltine
+species with identifiable cohort structure.**
+
 ``` r
 
 taxaInfo <- tibble::tibble(
@@ -531,8 +537,9 @@ growth equation that gives reasonable mass-dependence of growth rates
 and an additional variable `tempC` which is meant to represent
 environmental temperature. We fix temperature in this example just to
 showcase functionality when a growth equation uses a variable found in
-the main sample data object `taxaSampleListMass` and in the additional
-environmental data provided in `envData`.
+the main sample data object such as organism mass in
+`taxaSampleListMass` and in the additional environmental data object
+provided in `envData`.
 
 ``` r
 
