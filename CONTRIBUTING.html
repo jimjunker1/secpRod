@@ -89,11 +89,12 @@
 <p>To fully build the package, including documentation, running-tests, you will need the <code>roxygen2</code>, the <code>testthat</code>, and the <code>devtools</code> package.</p>
 <p>Specific operations are then done by calling the appropriate functions from within R, while your working directory is somewhere in the package folder.</p>
 <p>The suggested workflow is: 1. Write code, documentation, and tests. 2. Run <code>devtools::document()</code> to generate the documentation files and update the <code>NAMESPACE</code> file. 3. Run <code>devtools::install()</code> to install the new version of the package. 4. Run <code>devtools::test()</code> to run the test scripts on the new version of the package.</p>
-<p>If you are also prepping the package as a whole, then you will also want to run <code>devtools::check()</code> and/or <code>devtools::check_cran()</code> to make sure that the package is complete. Note that you need an up-to-date TeX/LaTeX distribution for running <code>devtools::check()</code> and/or <code>devtools::check_cran()</code> due to the rendering of the package manual.</p>
+<p>If you are also prepping the package as a whole, then you will also want to run <code>devtools::check()</code> to make sure that the package is complete. Note that you need an up-to-date TeX/LaTeX distribution for running <code>devtools::check()</code> due to the rendering of the package manual.</p>
 <p>For more info, see the <a href="https://github.com/hadley/devtools" class="external-link">GitHub repo</a> for the <code>devtools</code> package.</p>
 </div>
 <div class="section level2">
 <h2 id="testing">Testing<a class="anchor" aria-label="anchor" href="#testing"></a></h2>
+<p><em>Note: full package testing is currently not implemented and is intended to be implemented in the future</em></p>
 <p>If you are adding new functionality, please include automated tests to verify that some of the basic functionality is correct.</p>
 <p>Automated testing uses R scripts, that live in the <code>tests/testthat/</code> subfolder for the package. If you are adding a new file, please name it as <code>test-{concept}.R</code>.</p>
 <p>As a general rule, you don’t need to test all possible inputs and outputs for a function, but you should test some important aspects: * outputs are the correct format (including dimensions and components) * sample input produces the correct sample output</p>

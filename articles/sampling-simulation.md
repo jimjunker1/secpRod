@@ -360,7 +360,7 @@ times.
     #> 
     #> $weights
     #>          vbg     gompertz     logistic 
-    #> 9.999941e-01 5.854239e-06 1.168372e-08 
+    #> 9.999941e-01 5.854241e-06 1.168372e-08 
     #> 
     #> $fits
     #> $fits$vbg
@@ -372,7 +372,7 @@ times.
     #>  residual sum-of-squares: 0.007516
     #> 
     #> Number of iterations to convergence: 6 
-    #> Achieved convergence tolerance: 5.808e-07
+    #> Achieved convergence tolerance: 5.867e-07
     #> 
     #> $fits$gompertz
     #> Nonlinear regression model
@@ -383,7 +383,7 @@ times.
     #>  residual sum-of-squares: 0.06719
     #> 
     #> Number of iterations to convergence: 10 
-    #> Achieved convergence tolerance: 2.586e-06
+    #> Achieved convergence tolerance: 2.57e-06
     #> 
     #> $fits$logistic
     #> Nonlinear regression model
@@ -394,7 +394,7 @@ times.
     #>  residual sum-of-squares: 0.2081
     #> 
     #> Number of iterations to convergence: 13 
-    #> Achieved convergence tolerance: 7.781e-06
+    #> Achieved convergence tolerance: 7.75e-06
 
 ![](sampling-simulation_files/figure-html/plot-remap-1.png)
 
