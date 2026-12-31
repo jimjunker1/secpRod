@@ -4,10 +4,10 @@ language:
     chapter_name: "Chapter "
 delete_merged_file: true
 rmd_files:
-  - "ignore/supp-docs/index.Rmd"
-  - "ignore/supp-docs/01-supplemental-intro.Rmd"
-  - "ignore/supp-docs/02-simple-example.Rmd"
-  - "ignore/supp-docs/03-full-example.Rmd"
-  - "ignore/supp-docs/04-sampling-simulation.Rmd"
-output_dir: ["ignore/supp-docs/_book"]
+  - "./ignore/supp-docs/index.Rmd"
+  - "./ignore/supp-docs/01-supplemental-intro.Rmd"
+  - "./ignore/supp-docs/02-simple-example.Rmd"
+  - "./ignore/supp-docs/03-full-example.Rmd"
+  - "./ignore/supp-docs/04-sampling-simulation.Rmd"
+output_dir: "./ignore/supp-docs/_book"
 # new_session: yes

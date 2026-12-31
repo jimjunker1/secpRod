@@ -1,6 +1,6 @@
 ---
 title: "Supplemental Materials for 'Secondary Production and Quantitative Food Webs'"
-author: "Benke, A. C., A. D. Huryn, J. R. Junker"
+author: "Huryn, A. D., A. C. Benke, J. R. Junker"
 output:
   bookdown::bookdown_site
 documentclass: book

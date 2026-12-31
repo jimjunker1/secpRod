@@ -61,7 +61,7 @@ Citation {#citation}
 
 If you use this package we ask that you cite the corresponding chapter in "Methods in Stream Ecology" as:
 
-Benke, A. C., A. D. Huryn, J. R. Junker. (202X) "Secondary Production and Quantitative Food Webs". In *Methods in Stream Ecology*, pp. XX - XX. Elsevier, Amsterdam.
+Huryn, A. D., A. C. Benke, J. R. Junker. (202X) "Secondary Production and Quantitative Food Webs". In *Methods in Stream Ecology*, pp. XX - XX. Elsevier, Amsterdam.
 
 ```{r}
 #| echo: false
